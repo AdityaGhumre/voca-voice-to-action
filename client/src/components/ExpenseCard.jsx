@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Receipt, TrendingUp, Tag, Plus, ChevronRight } from 'lucide-react';
 import ExpenseDetailModal from './ExpenseDetailModal';
 
@@ -29,28 +29,28 @@ export default function ExpenseCard({
 
   return (
     <>
-      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-4 lg:p-6 flex flex-col justify-between shadow-lg">
         <div>
           {/* Card Header */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00]">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00] shrink-0">
                 <Receipt className="w-4 h-4" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-[#F7F7F2]">Expenses</h2>
-                <p className="text-xs text-[#9AA6BC]">Tracked from speech</p>
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-[#F7F7F2] truncate">Expenses</h2>
+                <p className="text-xs text-[#9AA6BC] truncate">Tracked from speech</p>
               </div>
             </div>
-            <span className="text-[11px] font-mono text-[#5B6B82] bg-[#141D2D] px-2 py-0.5 rounded border border-[#1F2C40]">
+            <span className="text-[11px] font-mono text-[#5B6B82] bg-[#141D2D] px-2 py-0.5 rounded border border-[#1F2C40] shrink-0">
               {expenses.length} entries
             </span>
           </div>
 
           {/* Total Spend Callout */}
-          <div className="bg-[#141C2B] border border-[#1E2A3E] rounded-xl p-4 mb-5">
+          <div className="bg-[#141C2B] border border-[#1E2A3E] rounded-xl p-3.5 lg:p-4 mb-4 lg:mb-5">
             <span className="text-xs text-[#9AA6BC] font-medium">Total Recorded</span>
-            <div className="flex items-baseline gap-1 mt-1">
+            <div className="flex items-baseline flex-wrap gap-1 mt-1">
               <span className="text-2xl font-extrabold text-[#F7F7F2] font-mono">
                 {currency}{total.toLocaleString('en-IN')}
               </span>
@@ -70,10 +70,10 @@ export default function ExpenseCard({
                 <div
                   key={exp.id}
                   onClick={() => handleOpenDetails(exp)}
-                  className="group flex items-center justify-between p-3.5 rounded-xl bg-[#141D2D]/60 hover:bg-[#162235] border border-[#1C283C] hover:border-[#CCFF00]/30 transition cursor-pointer select-none"
+                  className="group min-h-[44px] flex items-center justify-between gap-2 p-3 lg:p-3.5 rounded-xl bg-[#141D2D]/60 hover:bg-[#162235] border border-[#1C283C] hover:border-[#CCFF00]/30 transition cursor-pointer select-none"
                 >
                   <div className="min-w-0 pr-2 flex-1">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
                       <span className="text-xs font-semibold text-[#F7F7F2] truncate group-hover:text-[#CCFF00] transition">
                         {exp.description}
                       </span>
@@ -98,7 +98,7 @@ export default function ExpenseCard({
           </div>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-[#1A2538] flex items-center justify-between text-[11px] text-[#5B6B82]">
+        <div className="pt-4 mt-4 border-t border-[#1A2538] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6B82]">
           <span>Click expense card to view & edit details</span>
           <span className="text-[#CCFF00] font-mono">{currency}{total.toLocaleString('en-IN')}</span>
         </div>

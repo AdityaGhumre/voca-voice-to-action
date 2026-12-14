@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   CheckSquare,
@@ -151,9 +151,9 @@ export default function TaskDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 lg:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#101726] border border-[#1E2A3E] rounded-2xl shadow-2xl p-6 sm:p-7 flex flex-col text-left space-y-5"
+        className="relative w-full max-w-xl max-h-[90dvh] lg:max-h-[90vh] overflow-y-auto bg-[#101726] border border-[#1E2A3E] rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-7 flex flex-col text-left space-y-4 lg:space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
@@ -163,10 +163,10 @@ export default function TaskDetailModal({
               <CheckSquare className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A88A1]">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A88A1] block truncate">
                 Task Details · ID: {task.id}
               </span>
-              <div className="flex items-center gap-2 mt-0.5">
+              <div className="flex items-center flex-wrap gap-2 mt-0.5">
                 <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${getPriorityBadgeStyle(isEditing ? priority : task.priority)}`}>
                   {(isEditing ? priority : task.priority) || 'medium'} priority
                 </span>
@@ -185,7 +185,7 @@ export default function TaskDetailModal({
             {!isEditing && (
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1A273D] border border-[#223147] text-xs font-medium text-[#9AA6BC] hover:text-[#CCFF00] transition flex items-center gap-1"
+                className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 px-2.5 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1A273D] border border-[#223147] text-xs font-medium text-[#9AA6BC] hover:text-[#CCFF00] transition flex items-center justify-center gap-1"
                 title="Edit task"
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -194,7 +194,7 @@ export default function TaskDetailModal({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#7A88A1] hover:text-[#F7F7F2] hover:bg-[#151F32] transition"
+              className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-1.5 rounded-lg text-[#7A88A1] hover:text-[#F7F7F2] hover:bg-[#151F32] transition flex items-center justify-center"
               title="Close modal"
             >
               <X className="w-5 h-5" />
@@ -222,18 +222,18 @@ export default function TaskDetailModal({
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={isDeleting}
-                className="px-3 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
+                className="min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-rose-900/30"
+                className="min-h-[44px] lg:min-h-0 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-rose-900/30"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 {isDeleting ? 'Deleting...' : 'Yes, Delete Task'}
@@ -251,14 +251,18 @@ export default function TaskDetailModal({
               <button
                 onClick={handleToggleComplete}
                 disabled={isSaving}
-                className={`mt-0.5 w-5 h-5 rounded border flex items-center justify-center transition shrink-0 ${
-                  completed
-                    ? 'bg-[#CCFF00] border-[#CCFF00] text-[#0B0F17]'
-                    : 'border-[#334460] hover:border-[#CCFF00] bg-[#0E1522]'
-                }`}
+                className="relative w-11 h-11 -m-3 flex items-center justify-center shrink-0 lg:w-5 lg:h-5 lg:m-0 lg:mt-0.5"
                 title={completed ? 'Mark task pending' : 'Mark task completed'}
               >
-                {completed && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                <span
+                  className={`w-5 h-5 rounded border flex items-center justify-center transition ${
+                    completed
+                      ? 'bg-[#CCFF00] border-[#CCFF00] text-[#0B0F17]'
+                      : 'border-[#334460] hover:border-[#CCFF00] bg-[#0E1522]'
+                  }`}
+                >
+                  {completed && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                </span>
               </button>
               <div className="flex-1 min-w-0">
                 <h3 className={`text-base font-semibold leading-snug ${
@@ -346,7 +350,7 @@ export default function TaskDetailModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Prepare the hackathon demo"
-                className="w-full px-3.5 py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-xs text-[#F7F7F2] outline-none transition"
+                className="w-full px-3.5 py-2.5 lg:py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-base lg:text-xs text-[#F7F7F2] outline-none transition"
                 required
               />
             </div>
@@ -361,7 +365,7 @@ export default function TaskDetailModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Add sub-steps, agenda, or detailed instructions..."
-                className="w-full px-3.5 py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-xs text-[#F7F7F2] outline-none transition resize-y"
+                className="w-full px-3.5 py-2.5 lg:py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-base lg:text-xs text-[#F7F7F2] outline-none transition resize-y"
               />
             </div>
 
@@ -375,7 +379,7 @@ export default function TaskDetailModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Add quick reference notes, links, or context..."
-                className="w-full px-3.5 py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-xs text-[#F7F7F2] outline-none transition resize-y"
+                className="w-full px-3.5 py-2.5 lg:py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-base lg:text-xs text-[#F7F7F2] outline-none transition resize-y"
               />
             </div>
 
@@ -388,7 +392,7 @@ export default function TaskDetailModal({
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] text-xs text-[#F7F7F2] outline-none"
+                  className="w-full px-3 py-2.5 lg:py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] text-base lg:text-xs text-[#F7F7F2] outline-none"
                 >
                   <option value="low">Low Priority</option>
                   <option value="medium">Medium Priority</option>
@@ -405,27 +409,27 @@ export default function TaskDetailModal({
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
                   placeholder="e.g. 2026-11-04 or Tomorrow"
-                  className="w-full px-3.5 py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] text-xs text-[#F7F7F2] outline-none"
+                  className="w-full px-3.5 py-2.5 lg:py-2 rounded-lg bg-[#0D1322] border border-[#223147] focus:border-[#CCFF00] text-base lg:text-xs text-[#F7F7F2] outline-none"
                 />
               </div>
             </div>
 
             {/* Completed Checkbox */}
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex items-center gap-2 pt-1 min-h-[44px] lg:min-h-0">
               <input
                 type="checkbox"
                 id="editCompleted"
                 checked={completed}
                 onChange={(e) => setCompleted(e.target.checked)}
-                className="w-4 h-4 rounded border-[#223147] bg-[#0D1322] text-[#CCFF00] focus:ring-0 cursor-pointer"
+                className="w-5 h-5 lg:w-4 lg:h-4 rounded border-[#223147] bg-[#0D1322] text-[#CCFF00] focus:ring-0 cursor-pointer"
               />
-              <label htmlFor="editCompleted" className="text-xs text-[#9AA6BC] cursor-pointer">
+              <label htmlFor="editCompleted" className="text-xs text-[#9AA6BC] cursor-pointer py-2 lg:py-0">
                 Mark task as completed
               </label>
             </div>
 
             {/* Edit Action Buttons */}
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#1A2538]">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-[#1A2538]">
               <button
                 type="button"
                 onClick={() => {
@@ -433,14 +437,14 @@ export default function TaskDetailModal({
                   setError('');
                 }}
                 disabled={isSaving}
-                className="px-3.5 py-2 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
+                className="min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-4 py-2 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#CCFF00]/20"
+                className="min-h-[44px] lg:min-h-0 px-4 py-2 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#CCFF00]/20"
               >
                 <Save className="w-3.5 h-3.5" />
                 {isSaving ? 'Saving...' : 'Save Changes'}
@@ -451,10 +455,10 @@ export default function TaskDetailModal({
 
         {/* Modal Bottom Bar: Delete Option */}
         {!isEditing && !showDeleteConfirm && (
-          <div className="pt-3 border-t border-[#1A2538] flex items-center justify-between">
+          <div className="pt-3 border-t border-[#1A2538] flex flex-wrap items-center justify-between gap-2">
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="text-xs text-rose-400 hover:text-rose-300 transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-rose-950/30"
+              className="min-h-[44px] lg:min-h-0 text-xs text-rose-400 hover:text-rose-300 transition flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-rose-950/30"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Delete Task</span>
@@ -462,7 +466,7 @@ export default function TaskDetailModal({
 
             <button
               onClick={onClose}
-              className="px-3.5 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
+              className="min-h-[44px] lg:min-h-0 px-3.5 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
             >
               Close
             </button>

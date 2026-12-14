@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Mic,
   MicOff,
@@ -632,14 +632,14 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
   const hasPersisted = Boolean(savedData && (savedData.expenses?.length || savedData.tasks?.length || savedData.reminders?.length));
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#101726] border border-[#1E2A3E] p-6 sm:p-8 shadow-xl">
+    <div className="relative overflow-hidden rounded-2xl bg-[#101726] border border-[#1E2A3E] p-4 sm:p-6 lg:p-8 shadow-xl">
       {/* Background ambient subtle glow */}
       <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#CCFF00]/5 blur-3xl pointer-events-none"></div>
       <div className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#8B5CF6]/5 blur-3xl pointer-events-none"></div>
 
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* Status Pill */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-6 transition-all duration-300 border bg-[#141E30] border-[#223147]">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 max-w-full px-3.5 py-1.5 rounded-full text-xs font-medium mb-4 lg:mb-6 transition-all duration-300 border bg-[#141E30] border-[#223147]">
           {mode === 'idle' && (
             <>
               <span className="w-2 h-2 rounded-full bg-[#7A88A1]"></span>
@@ -749,14 +749,14 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
 
         {/* Error Notification Banner */}
         {errorMessage && (
-          <div className="w-full max-w-2xl mb-4 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between text-left">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-              <span>{errorMessage}</span>
+          <div className="w-full max-w-2xl mb-4 p-3 rounded-xl bg-rose-950/40 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between gap-2 text-left">
+            <div className="flex items-start sm:items-center gap-2 min-w-0">
+              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5 sm:mt-0" />
+              <span className="min-w-0 break-words">{errorMessage}</span>
             </div>
             <button
               onClick={() => setErrorMessage('')}
-              className="text-rose-400 hover:text-rose-200 text-xs underline shrink-0 ml-3"
+              className="text-rose-400 hover:text-rose-200 text-xs underline shrink-0 ml-1 lg:ml-3 min-h-[44px] lg:min-h-0 px-2 lg:px-0 flex items-center"
             >
               Dismiss
             </button>
@@ -765,14 +765,14 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
 
         {/* Friendly Empty Speech Notice Banner */}
         {emptyNotice && (
-          <div className="w-full max-w-2xl mb-4 p-3.5 rounded-xl bg-[#141E30] border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between text-left animate-in fade-in">
-            <div className="flex items-center gap-2.5">
-              <Info className="w-4 h-4 text-amber-400 shrink-0" />
-              <span className="font-medium text-amber-200">{emptyNotice}</span>
+          <div className="w-full max-w-2xl mb-4 p-3.5 rounded-xl bg-[#141E30] border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between gap-2 text-left animate-in fade-in">
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+              <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
+              <span className="font-medium text-amber-200 min-w-0 break-words">{emptyNotice}</span>
             </div>
             <button
               onClick={() => setEmptyNotice('')}
-              className="text-[#7A88A1] hover:text-[#F7F7F2] text-xs shrink-0 ml-3"
+              className="text-[#7A88A1] hover:text-[#F7F7F2] text-xs shrink-0 ml-1 lg:ml-3 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -783,17 +783,17 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
         {/* ACTION-LEVEL DUPLICATE WARNING CARD */}
         {/* ============================================================ */}
         {actionDuplicates && (
-          <div className="w-full max-w-2xl mb-5 p-5 rounded-xl bg-[#171410] border-2 border-amber-500/60 text-left space-y-4 shadow-2xl animate-in fade-in duration-200">
+          <div className="w-full max-w-2xl mb-5 p-3.5 sm:p-4 lg:p-5 rounded-xl bg-[#171410] border-2 border-amber-500/60 text-left space-y-4 shadow-2xl animate-in fade-in duration-200">
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
                 <AlertTriangle className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <h4 className="text-sm font-bold text-amber-300">
                     Duplicate Action Detected
                   </h4>
-                  <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40">
+                  <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/40 shrink-0">
                     Confirmation Required
                   </span>
                 </div>
@@ -806,8 +806,8 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
             {/* List of matching duplicates */}
             <div className="space-y-3">
               {actionDuplicates.duplicates.map((dup, idx) => (
-                <div key={idx} className="p-3.5 rounded-lg bg-[#0F1420] border border-amber-500/30 space-y-2.5">
-                  <div className="flex items-center justify-between">
+                <div key={idx} className="p-3 lg:p-3.5 rounded-lg bg-[#0F1420] border border-amber-500/30 space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                       {dup.type === 'task' && <CheckSquare className="w-3.5 h-3.5" />}
                       {dup.type === 'reminder' && <Bell className="w-3.5 h-3.5" />}
@@ -822,57 +822,57 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                   {/* Comparison Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {/* New Proposed Item */}
-                    <div className="p-2.5 rounded bg-[#162032] border border-[#23354E]">
+                    <div className="p-2.5 rounded bg-[#162032] border border-[#23354E] min-w-0">
                       <span className="text-[10px] font-semibold text-[#8B5CF6] uppercase block mb-1">
                         Proposed New Action
                       </span>
                       {dup.type === 'task' && (
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-semibold text-[#F7F7F2] truncate">{dup.item?.title}</p>
-                          <p className="text-[11px] text-[#9AA6BC]">Priority: {dup.item?.priority} · Due: {dup.item?.dueDate || 'Today'}</p>
+                          <p className="text-[11px] text-[#9AA6BC] break-words">Priority: {dup.item?.priority} · Due: {dup.item?.dueDate || 'Today'}</p>
                         </div>
                       )}
                       {dup.type === 'reminder' && (
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-semibold text-[#F7F7F2] truncate">{dup.item?.title}</p>
-                          <p className="text-[11px] text-[#9AA6BC]">Time: {dup.item?.time || 'All Day'} · Date: {dup.item?.date}</p>
+                          <p className="text-[11px] text-[#9AA6BC] break-words">Time: {dup.item?.time || 'All Day'} · Date: {dup.item?.date}</p>
                         </div>
                       )}
                       {dup.type === 'expense' && (
-                        <div>
-                          <p className="font-semibold text-[#CCFF00]">₹{dup.item?.amount} — {dup.item?.description}</p>
-                          <p className="text-[11px] text-[#9AA6BC]">Category: {dup.item?.category} · Date: {dup.item?.date}</p>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-[#CCFF00] break-words">₹{dup.item?.amount} — {dup.item?.description}</p>
+                          <p className="text-[11px] text-[#9AA6BC] break-words">Category: {dup.item?.category} · Date: {dup.item?.date}</p>
                         </div>
                       )}
                     </div>
 
                     {/* Existing Record in DB */}
-                    <div className="p-2.5 rounded bg-[#221A15] border border-amber-500/25">
+                    <div className="p-2.5 rounded bg-[#221A15] border border-amber-500/25 min-w-0">
                       <span className="text-[10px] font-semibold text-amber-400 uppercase block mb-1">
                         Existing Active Record
                       </span>
                       {dup.type === 'task' && (
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-semibold text-[#F7F7F2] truncate">{dup.existingRecord?.title}</p>
-                          <p className="text-[11px] text-amber-200/80">Pending Task · Due: {dup.existingRecord?.dueDate}</p>
+                          <p className="text-[11px] text-amber-200/80 break-words">Pending Task · Due: {dup.existingRecord?.dueDate}</p>
                         </div>
                       )}
                       {dup.type === 'reminder' && (
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-semibold text-[#F7F7F2] truncate">{dup.existingRecord?.title}</p>
-                          <p className="text-[11px] text-amber-200/80">Scheduled: {dup.existingRecord?.dateTime}</p>
+                          <p className="text-[11px] text-amber-200/80 break-words">Scheduled: {dup.existingRecord?.dateTime}</p>
                         </div>
                       )}
                       {dup.type === 'expense' && (
-                        <div>
-                          <p className="font-semibold text-amber-300">₹{dup.existingRecord?.amount} — {dup.existingRecord?.description}</p>
-                          <p className="text-[11px] text-amber-200/80">Category: {dup.existingRecord?.category} · Date: {dup.existingRecord?.date}</p>
+                        <div className="min-w-0">
+                          <p className="font-semibold text-amber-300 break-words">₹{dup.existingRecord?.amount} — {dup.existingRecord?.description}</p>
+                          <p className="text-[11px] text-amber-200/80 break-words">Category: {dup.existingRecord?.category} · Date: {dup.existingRecord?.date}</p>
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-amber-300/80 italic">
+                  <p className="text-[11px] text-amber-300/80 italic break-words">
                     {dup.message}
                   </p>
                 </div>
@@ -880,21 +880,21 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
             </div>
 
             {/* User Choice Buttons */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-amber-500/20">
+            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-amber-500/20">
               <span className="text-xs text-[#9AA6BC]">
                 Would you like to cancel or create another record anyway?
               </span>
-              <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+              <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2.5 w-full sm:w-auto justify-end">
                 <button
                   onClick={handleCancelActionDuplicates}
-                  className="px-3.5 py-2 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-semibold text-[#9AA6BC] hover:text-[#F7F7F2] transition flex items-center gap-1.5"
+                  className="px-3.5 py-2 min-h-[44px] lg:min-h-0 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-semibold text-[#9AA6BC] hover:text-[#F7F7F2] transition flex items-center justify-center gap-1.5"
                 >
                   <X className="w-3.5 h-3.5" />
                   Cancel (Discard duplicate)
                 </button>
                 <button
                   onClick={handleConfirmActionDuplicates}
-                  className="px-4 py-2 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
+                  className="px-4 py-2 min-h-[44px] lg:min-h-0 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
                 >
                   <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                   Create Another Anyway
@@ -908,7 +908,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
         {/* PART B — DUPLICATE CONFIRMATION BANNER */}
         {/* ============================================================ */}
         {duplicatePrompt && (
-          <div className="w-full max-w-2xl mb-4 p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 text-left space-y-3 animate-in fade-in">
+          <div className="w-full max-w-2xl mb-4 p-3.5 lg:p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 text-left space-y-3 animate-in fade-in">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
               <div className="flex-1 min-w-0">
@@ -918,7 +918,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                 <p className="text-xs text-amber-200/90 mt-1 leading-relaxed">
                   You submitted this exact command <span className="font-mono font-semibold text-amber-100">{duplicatePrompt.timeAgoSec}s ago</span>:
                 </p>
-                <div className="p-2.5 rounded-lg bg-[#0F1626] border border-amber-500/20 text-xs text-[#F7F7F2] font-medium my-2">
+                <div className="p-2.5 rounded-lg bg-[#0F1626] border border-amber-500/20 text-xs text-[#F7F7F2] font-medium my-2 break-words">
                   "{duplicatePrompt.transcript}"
                 </div>
                 <p className="text-xs text-amber-200/80">
@@ -927,17 +927,17 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-1">
+            <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-1">
               <button
                 onClick={handleCancelDuplicate}
-                className="px-3 py-1.5 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition flex items-center gap-1.5"
+                className="px-3 py-1.5 min-h-[44px] lg:min-h-0 rounded-lg bg-[#141C2B] hover:bg-[#1A2538] border border-[#273752] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition flex items-center justify-center gap-1.5"
               >
                 <X className="w-3.5 h-3.5" />
                 Cancel
               </button>
               <button
                 onClick={handleConfirmDuplicate}
-                className="px-3.5 py-1.5 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#CCFF00]/20"
+                className="px-3.5 py-1.5 min-h-[44px] lg:min-h-0 rounded-lg bg-[#CCFF00] hover:bg-[#D4FF1A] text-[#0B0F17] text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-[#CCFF00]/20"
               >
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 Yes, Execute Again
@@ -947,20 +947,20 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
         )}
 
         {/* Spoken Voice Transcript Box */}
-        <div className="w-full max-w-2xl bg-[#0B0F17]/90 border border-[#1E293D] rounded-xl p-4 text-left transition-all">
-          <div className="flex items-center justify-between mb-2 pb-2 border-b border-[#1A2335]">
+        <div className="w-full max-w-2xl bg-[#0B0F17]/90 border border-[#1E293D] rounded-xl p-3.5 lg:p-4 text-left transition-all">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2 pb-2 border-b border-[#1A2335]">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5B6B82] flex items-center gap-1.5">
-              <Volume2 className="w-3.5 h-3.5 text-[#CCFF00]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#CCFF00] shrink-0" />
               {mode === 'listening' ? 'Live Transcribing...' : 'Spoken Voice Transcript'}
             </span>
             {transcript && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 lg:gap-3">
                 <span className="text-[10px] font-mono font-medium text-[#CCFF00] bg-[#CCFF00]/10 px-1.5 py-0.5 rounded border border-[#CCFF00]/20">
                   {hasPersisted ? 'Executed' : 'Transcribed'}
                 </span>
                 <button
                   onClick={handleReset}
-                  className="text-[11px] text-[#7A88A1] hover:text-[#CCFF00] transition flex items-center gap-1"
+                  className="text-[11px] text-[#7A88A1] hover:text-[#CCFF00] transition flex items-center gap-1 min-h-[44px] lg:min-h-0 px-2 lg:px-0"
                   title="Clear transcript"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -969,7 +969,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
               </div>
             )}
           </div>
-          <p className={`text-sm leading-relaxed ${transcript ? 'text-[#F7F7F2]' : 'text-[#4A576D] italic'}`}>
+          <p className={`text-sm leading-relaxed break-words ${transcript ? 'text-[#F7F7F2]' : 'text-[#4A576D] italic'}`}>
             {transcript || (
               mode === 'listening'
                 ? 'Listening... Speak naturally (e.g. "I spent 350 rupees on dinner, remind me to call doctor on Monday at 10 AM...")'
@@ -984,36 +984,36 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
         {/* ACTION EXECUTION RESULTS DISPLAY */}
         {/* ============================================================ */}
         {aiResult && !duplicatePrompt && !actionDuplicates && (
-          <div className="w-full max-w-2xl mt-5 bg-[#0F1626] border border-[#273852] rounded-xl p-5 text-left shadow-lg space-y-4 animate-in fade-in duration-300">
+          <div className="w-full max-w-2xl mt-5 bg-[#0F1626] border border-[#273852] rounded-xl p-3.5 sm:p-4 lg:p-5 text-left shadow-lg space-y-4 animate-in fade-in duration-300">
             {/* AI Assistant Message Header */}
-            <div className="flex items-start gap-3 p-3.5 rounded-lg bg-[#141E32] border border-[#1F2E47]">
+            <div className="flex items-start gap-2.5 lg:gap-3 p-3 lg:p-3.5 rounded-lg bg-[#141E32] border border-[#1F2E47]">
               <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center text-[#A78BFA] shrink-0 mt-0.5">
                 <Bot className="w-4 h-4" />
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-bold text-[#A78BFA] flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span className="text-xs font-bold text-[#A78BFA] flex flex-wrap items-center gap-1.5">
                     Voca Action Engine
                     <span className="text-[10px] font-mono font-normal px-1.5 py-0.2 rounded bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#C4B5FD]">
                       gemini-3.5-flash-lite
                     </span>
                   </span>
                   {hasPersisted && (
-                    <span className="text-[10px] font-mono font-bold text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-0.5 rounded border border-[#CCFF00]/30 flex items-center gap-1">
+                    <span className="text-[10px] font-mono font-bold text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-0.5 rounded border border-[#CCFF00]/30 flex items-center gap-1 shrink-0">
                       <Database className="w-3 h-3 text-[#CCFF00]" />
                       Persisted
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#F7F7F2] leading-relaxed">
+                <p className="text-xs text-[#F7F7F2] leading-relaxed break-words">
                   {aiResult.assistantMessage}
                 </p>
 
                 {/* Spoken AI Voice Out Player Bar */}
                 {hasPersisted && (
                   <div className="mt-3 pt-2.5 border-t border-[#1C2C45] flex items-center justify-between flex-wrap gap-2 text-xs">
-                    <div className="flex items-center gap-2">
-                      <div className={`w-6 h-6 rounded-md flex items-center justify-center transition ${
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className={`w-6 h-6 rounded-md flex items-center justify-center transition shrink-0 ${
                         isSpeaking ? 'bg-[#CCFF00]/20 text-[#CCFF00] animate-pulse' : 'bg-[#182338] text-[#7A88A1]'
                       }`}>
                         {isMuted ? (
@@ -1041,7 +1041,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                         <button
                           type="button"
                           onClick={handleStopSpeaking}
-                          className="px-2.5 py-1 rounded-md bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition flex items-center gap-1"
+                          className="px-2.5 py-1 min-h-[44px] lg:min-h-0 rounded-md bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition flex items-center gap-1"
                           title="Stop speech"
                         >
                           <Square className="w-2.5 h-2.5 fill-rose-300" />
@@ -1051,7 +1051,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                         <button
                           type="button"
                           onClick={handleReplayConfirmation}
-                          className="px-2.5 py-1 rounded-md bg-[#182338] hover:bg-[#202E4A] border border-[#273852] text-[#CCFF00] hover:text-[#D4FF1A] text-[11px] font-semibold transition flex items-center gap-1.5 shadow-sm"
+                          className="px-2.5 py-1 min-h-[44px] lg:min-h-0 rounded-md bg-[#182338] hover:bg-[#202E4A] border border-[#273852] text-[#CCFF00] hover:text-[#D4FF1A] text-[11px] font-semibold transition flex items-center gap-1.5 shadow-sm"
                           title="Replay confirmation aloud"
                         >
                           <RotateCcw className="w-3 h-3" />
@@ -1062,7 +1062,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                       <button
                         type="button"
                         onClick={handleToggleMute}
-                        className={`p-1.5 rounded-md border transition ${
+                        className={`p-1.5 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 flex items-center justify-center rounded-md border transition ${
                           isMuted
                             ? 'bg-rose-950/30 border-rose-500/40 text-rose-400 hover:text-rose-200'
                             : 'bg-[#182338] border-[#273852] text-[#9AA6BC] hover:text-[#F7F7F2]'
@@ -1081,9 +1081,9 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
             {aiResult.clarificationNeeded && (
               <div className="p-3.5 rounded-lg bg-amber-950/30 border border-amber-600/30 text-amber-200 text-xs flex items-start gap-3">
                 <HelpCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="font-semibold text-amber-300">Clarification Needed (Nothing Saved)</p>
-                  <p className="text-amber-200/90 mt-0.5">{aiResult.clarificationMessage}</p>
+                  <p className="text-amber-200/90 mt-0.5 break-words">{aiResult.clarificationMessage}</p>
                   <p className="text-[11px] text-amber-400/80 mt-1">Tap the microphone to supply the missing information.</p>
                 </div>
               </div>
@@ -1092,7 +1092,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
             {/* Executed and Saved Records Display */}
             {hasPersisted && (
               <div>
-                <div className="flex items-center justify-between mb-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9AA6BC] flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#CCFF00]" />
                     Saved to Persistent Storage
@@ -1105,17 +1105,17 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                 <div className="grid grid-cols-1 gap-2.5">
                   {/* Saved Expenses */}
                   {savedData.expenses?.map((exp) => (
-                    <div key={exp.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                    <div key={exp.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-6 h-6 rounded bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00] shrink-0">
                           <Receipt className="w-3.5 h-3.5" />
                         </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-1.5 lg:gap-2">
                             <span className="text-xs font-semibold text-[#F7F7F2] truncate">{exp.description}</span>
-                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#1B273D] text-[#9AA6BC] font-medium">{exp.category}</span>
+                            <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#1B273D] text-[#9AA6BC] font-medium shrink-0">{exp.category}</span>
                           </div>
-                          <span className="text-[10px] text-[#5B6B82] font-mono">{exp.date} · ID: {exp.id}</span>
+                          <span className="text-[10px] text-[#5B6B82] font-mono block truncate">{exp.date} · ID: {exp.id}</span>
                         </div>
                       </div>
                       <span className="text-sm font-bold font-mono text-[#CCFF00] shrink-0">
@@ -1126,20 +1126,20 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
 
                   {/* Saved Tasks */}
                   {savedData.tasks?.map((tsk) => (
-                    <div key={tsk.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                    <div key={tsk.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-6 h-6 rounded bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00] shrink-0">
                           <CheckSquare className="w-3.5 h-3.5" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="text-xs font-semibold text-[#F7F7F2] truncate">{tsk.title}</p>
                           {tsk.description && (
                             <p className="text-[11px] text-[#9AA6BC] truncate">{tsk.description}</p>
                           )}
-                          <span className="text-[10px] text-[#5B6B82] font-mono">Due: {tsk.dueDate} · ID: {tsk.id}</span>
+                          <span className="text-[10px] text-[#5B6B82] font-mono block truncate">Due: {tsk.dueDate} · ID: {tsk.id}</span>
                         </div>
                       </div>
-                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border shrink-0 ${
+                      <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border shrink-0 self-start sm:self-center ${
                         tsk.priority === 'high'
                           ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
                           : tsk.priority === 'low'
@@ -1153,17 +1153,17 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
 
                   {/* Saved Reminders */}
                   {savedData.reminders?.map((rem) => (
-                    <div key={rem.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex items-center justify-between">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                    <div key={rem.id} className="p-3 rounded-lg bg-[#141E30] border border-[#1F2E47] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
                         <div className="w-6 h-6 rounded bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#A78BFA] shrink-0">
                           <Bell className="w-3.5 h-3.5" />
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="text-xs font-semibold text-[#F7F7F2] truncate">{rem.title}</p>
-                          <span className="text-[10px] text-[#5B6B82] font-mono">{rem.dateTime} · ID: {rem.id}</span>
+                          <span className="text-[10px] text-[#5B6B82] font-mono block truncate">{rem.dateTime} · ID: {rem.id}</span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-0.5 rounded border border-[#8B5CF6]/20 shrink-0">
+                      <span className="text-[11px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-0.5 rounded border border-[#8B5CF6]/20 shrink-0 self-start sm:self-center">
                         {rem.time || 'All Day'}
                       </span>
                     </div>
@@ -1176,7 +1176,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
 
         {/* Sample Prompt Quick Selectors */}
         <div className="w-full max-w-2xl mt-4">
-          <div className="flex items-center justify-between text-xs text-[#5B6B82] mb-2 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-[#5B6B82] mb-2 px-1">
             <span>Or test with a sample sentence:</span>
             <span className="text-[11px] text-[#CCFF00]/80">Multi-action test cases</span>
           </div>
@@ -1186,7 +1186,7 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
                 key={idx}
                 onClick={() => handleApplySample(prompt)}
                 disabled={isProcessing}
-                className="text-left p-2.5 rounded-lg bg-[#141C2B] hover:bg-[#1A253A] border border-[#1E2A3E] hover:border-[#CCFF00]/40 text-xs text-[#9AA6BC] hover:text-[#F7F7F2] transition group disabled:opacity-50"
+                className="min-h-[44px] text-left p-2.5 rounded-lg bg-[#141C2B] hover:bg-[#1A253A] border border-[#1E2A3E] hover:border-[#CCFF00]/40 text-xs text-[#9AA6BC] hover:text-[#F7F7F2] transition group disabled:opacity-50"
               >
                 <div className="flex items-center justify-between text-[10px] text-[#5B6B82] mb-1">
                   <span>{idx === 2 ? 'Clarification Test' : `Example ${idx + 1}`}</span>
@@ -1199,8 +1199,8 @@ export default function VoiceCenterpiece({ onActionsExecuted }) {
         </div>
 
         {/* Informative footer note */}
-        <div className="mt-5 flex items-center gap-2 text-xs text-[#5B6B82]">
-          <Info className="w-3.5 h-3.5 text-[#8B5CF6]" />
+        <div className="mt-5 flex items-start sm:items-center justify-center gap-2 text-xs text-[#5B6B82] text-left sm:text-center">
+          <Info className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0 mt-0.5 sm:mt-0" />
           <span>Natural conversation active: Pause briefly while thinking (~3s pause tolerance). Duplicates protected.</span>
         </div>
       </div>

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import {
   CheckSquare,
   Check,
@@ -49,20 +49,20 @@ export default function TasksCard({
 
   return (
     <>
-      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-4 lg:p-6 flex flex-col justify-between shadow-lg">
         <div>
           {/* Card Header */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00]">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[#CCFF00]/10 border border-[#CCFF00]/20 flex items-center justify-center text-[#CCFF00] shrink-0">
                 <CheckSquare className="w-4 h-4" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-[#F7F7F2]">Action Tasks</h2>
-                <p className="text-xs text-[#9AA6BC]">Parsed to-dos & rich details</p>
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-[#F7F7F2] truncate">Action Tasks</h2>
+                <p className="text-xs text-[#9AA6BC] truncate">Parsed to-dos & rich details</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="text-[11px] font-mono text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-0.5 rounded border border-[#CCFF00]/20 font-semibold">
                 {pendingCount} pending
               </span>
@@ -83,7 +83,7 @@ export default function TasksCard({
                 <div
                   key={task.id}
                   onClick={() => handleOpenDetails(task)}
-                  className={`group flex items-start gap-3 p-3.5 rounded-xl border transition cursor-pointer select-none ${
+                  className={`group flex items-start gap-3 p-3 lg:p-3.5 rounded-xl border transition cursor-pointer select-none ${
                     task.completed
                       ? 'bg-[#111927]/40 border-[#192233] opacity-65 hover:opacity-90'
                       : 'bg-[#141D2D]/60 hover:bg-[#162235] hover:border-[#CCFF00]/30 border-[#1C283C]'
@@ -98,19 +98,23 @@ export default function TasksCard({
                         onToggleTask(task.id);
                       }
                     }}
-                    className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition shrink-0 ${
-                      task.completed
-                        ? 'bg-[#CCFF00] border-[#CCFF00] text-[#0B0F17]'
-                        : 'border-[#334460] hover:border-[#CCFF00] bg-[#0E1522]'
-                    }`}
+                    className="relative w-11 h-11 -m-3.5 flex items-center justify-center shrink-0 lg:w-4 lg:h-4 lg:m-0 lg:mt-0.5"
                     title={task.completed ? 'Mark pending' : 'Mark completed'}
                   >
-                    {task.completed && <Check className="w-3 h-3 stroke-[3]" />}
+                    <span
+                      className={`w-4 h-4 rounded border flex items-center justify-center transition ${
+                        task.completed
+                          ? 'bg-[#CCFF00] border-[#CCFF00] text-[#0B0F17]'
+                          : 'border-[#334460] hover:border-[#CCFF00] bg-[#0E1522]'
+                      }`}
+                    >
+                      {task.completed && <Check className="w-3 h-3 stroke-[3]" />}
+                    </span>
                   </button>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <p className={`text-xs font-semibold leading-snug ${
+                      <p className={`text-xs font-semibold leading-snug break-words min-w-0 ${
                         task.completed ? 'line-through text-[#62738A]' : 'text-[#F7F7F2]'
                       }`}>
                         {task.title}
@@ -161,7 +165,7 @@ export default function TasksCard({
           </div>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-[#1A2538] flex items-center justify-between text-[11px] text-[#5B6B82]">
+        <div className="pt-4 mt-4 border-t border-[#1A2538] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6B82]">
           <span>Click task card to view & edit details</span>
           <span className="text-[#9AA6BC]">{tasks.length} total</span>
         </div>

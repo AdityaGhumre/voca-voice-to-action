@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Bell,
@@ -226,9 +226,9 @@ export default function ReminderDetailModal({
   const isCompleted = (isEditing ? status : reminder.status) === 'completed';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 lg:p-6 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto bg-[#101726] border border-[#1E2A3E] rounded-2xl shadow-2xl p-6 sm:p-7 flex flex-col text-left space-y-5"
+        className="relative w-full max-w-xl max-h-[90dvh] lg:max-h-[90vh] overflow-y-auto bg-[#101726] border border-[#1E2A3E] rounded-2xl shadow-2xl p-4 sm:p-6 lg:p-7 flex flex-col text-left space-y-4 lg:space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
@@ -238,10 +238,10 @@ export default function ReminderDetailModal({
               <Bell className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A88A1]">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#7A88A1] block truncate">
                 Reminder Details · ID: {reminder.id}
               </span>
-              <div className="flex items-center gap-2 mt-0.5">
+              <div className="flex items-center flex-wrap gap-2 mt-0.5">
                 <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
                   isCompleted
                     ? 'bg-[#8B5CF6]/15 text-[#A78BFA] border-[#8B5CF6]/30'
@@ -250,7 +250,7 @@ export default function ReminderDetailModal({
                   {isEditing ? status : reminder.status}
                 </span>
                 <span className="text-[10px] font-mono text-[#5B6B82] flex items-center gap-1">
-                  <Clock className="w-3 h-3 text-[#A78BFA]" />
+                  <Clock className="w-3 h-3 text-[#A78BFA] shrink-0" />
                   {isEditing ? (time ? `${date}, ${time}` : date) : reminder.dateTime}
                 </span>
               </div>
@@ -261,7 +261,7 @@ export default function ReminderDetailModal({
             {!isEditing && (
               <button
                 onClick={() => setIsEditing(true)}
-                className="px-2.5 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1A273D] border border-[#223147] text-xs font-medium text-[#9AA6BC] hover:text-[#CCFF00] transition flex items-center gap-1"
+                className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 px-2.5 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1A273D] border border-[#223147] text-xs font-medium text-[#9AA6BC] hover:text-[#CCFF00] transition flex items-center justify-center gap-1"
                 title="Edit reminder"
               >
                 <Edit3 className="w-3.5 h-3.5" />
@@ -270,7 +270,7 @@ export default function ReminderDetailModal({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#7A88A1] hover:text-[#F7F7F2] hover:bg-[#151F32] transition"
+              className="min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 p-1.5 rounded-lg text-[#7A88A1] hover:text-[#F7F7F2] hover:bg-[#151F32] transition flex items-center justify-center"
               title="Close modal"
             >
               <X className="w-5 h-5" />
@@ -298,12 +298,12 @@ export default function ReminderDetailModal({
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(false)}
                 disabled={isDeleting}
-                className="px-3 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1B273E] text-xs font-medium text-[#9AA6BC] transition"
+                className="min-h-[44px] lg:min-h-0 px-3 py-1.5 rounded-lg bg-[#141E30] hover:bg-[#1B273E] text-xs font-medium text-[#9AA6BC] transition"
               >
                 Cancel
               </button>
@@ -311,7 +311,7 @@ export default function ReminderDetailModal({
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition flex items-center gap-1.5 shadow-lg shadow-rose-900/30"
+                className="min-h-[44px] lg:min-h-0 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white transition flex items-center gap-1.5 shadow-lg shadow-rose-900/30"
               >
                 {isDeleting ? (
                   <>
@@ -343,7 +343,7 @@ export default function ReminderDetailModal({
               <button
                 onClick={handleToggleStatus}
                 disabled={isSaving}
-                className={`shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 border ${
+                className={`min-h-[44px] lg:min-h-0 shrink-0 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 border ${
                   reminder.status === 'completed'
                     ? 'bg-[#172235] hover:bg-[#1E2C42] border-[#2A3B54] text-[#9AA6BC] hover:text-[#F7F7F2]'
                     : 'bg-[#CCFF00]/15 hover:bg-[#CCFF00]/25 border-[#CCFF00]/30 text-[#CCFF00]'
@@ -388,7 +388,7 @@ export default function ReminderDetailModal({
             </div>
 
             {/* Complete DateTime String Callout */}
-            <div className="p-3 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-between text-xs">
+            <div className="p-3 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#9AA6BC] flex items-center gap-1.5">
                 <CalendarClock className="w-4 h-4 text-[#A78BFA]" />
                 Trigger Schedule
@@ -442,12 +442,12 @@ export default function ReminderDetailModal({
             </div>
 
             {/* Action Bar: Delete / Edit */}
-            <div className="pt-3 border-t border-[#1A2538] flex items-center justify-between gap-3">
+            <div className="pt-3 border-t border-[#1A2538] flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => setShowDeleteConfirm(true)}
                 disabled={showDeleteConfirm}
-                className="px-3.5 py-2 rounded-xl bg-rose-950/20 hover:bg-rose-950/40 border border-rose-500/25 hover:border-rose-500/40 text-rose-300 text-xs font-medium transition flex items-center gap-1.5"
+                className="min-h-[44px] lg:min-h-0 px-3.5 py-2 rounded-xl bg-rose-950/20 hover:bg-rose-950/40 border border-rose-500/25 hover:border-rose-500/40 text-rose-300 text-xs font-medium transition flex items-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Reminder</span>
@@ -456,7 +456,7 @@ export default function ReminderDetailModal({
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="px-4 py-2 rounded-xl bg-[#CCFF00] hover:bg-[#b8e600] text-[#0B0F17] font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
+                className="min-h-[44px] lg:min-h-0 px-4 py-2 rounded-xl bg-[#CCFF00] hover:bg-[#b8e600] text-[#0B0F17] font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>Edit Reminder</span>
@@ -468,7 +468,7 @@ export default function ReminderDetailModal({
         {/* Modal Body: EDIT MODE */}
         {isEditing && (
           <form onSubmit={handleSaveEdits} className="space-y-4">
-            <div className="p-3 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex items-center justify-between text-xs">
+            <div className="p-3 rounded-xl bg-[#8B5CF6]/10 border border-[#8B5CF6]/20 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#A78BFA] font-medium flex items-center gap-1.5">
                 <Edit3 className="w-3.5 h-3.5" />
                 Editing Reminder
@@ -487,7 +487,7 @@ export default function ReminderDetailModal({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Submit project draft on Hackathon portal"
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-sm placeholder-[#5B6B82] outline-none transition"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-base lg:text-sm placeholder-[#5B6B82] outline-none transition"
               />
             </div>
 
@@ -503,7 +503,7 @@ export default function ReminderDetailModal({
                   onChange={(e) => setDate(e.target.value)}
                   placeholder="e.g. 2026-11-06 or Friday"
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-xs font-mono placeholder-[#5B6B82] outline-none transition"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-base lg:text-xs font-mono placeholder-[#5B6B82] outline-none transition"
                 />
               </div>
 
@@ -516,7 +516,7 @@ export default function ReminderDetailModal({
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
                   placeholder="e.g. 05:00 PM or 17:00"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-xs font-mono placeholder-[#5B6B82] outline-none transition"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-base lg:text-xs font-mono placeholder-[#5B6B82] outline-none transition"
                 />
               </div>
             </div>
@@ -528,7 +528,7 @@ export default function ReminderDetailModal({
                 <button
                   type="button"
                   onClick={() => setStatus('upcoming')}
-                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[44px] lg:min-h-0 py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                     status === 'upcoming'
                       ? 'bg-[#CCFF00]/15 border-[#CCFF00] text-[#CCFF00]'
                       : 'bg-[#141C2B] border-[#223147] text-[#9AA6BC] hover:text-[#F7F7F2]'
@@ -540,7 +540,7 @@ export default function ReminderDetailModal({
                 <button
                   type="button"
                   onClick={() => setStatus('completed')}
-                  className={`py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                  className={`min-h-[44px] lg:min-h-0 py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                     status === 'completed'
                       ? 'bg-[#8B5CF6]/20 border-[#8B5CF6] text-[#A78BFA]'
                       : 'bg-[#141C2B] border-[#223147] text-[#9AA6BC] hover:text-[#F7F7F2]'
@@ -562,7 +562,7 @@ export default function ReminderDetailModal({
                 onChange={(e) => setDescription(e.target.value)}
                 rows={2}
                 placeholder="Detailed context or instructions..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-xs placeholder-[#5B6B82] outline-none transition resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-base lg:text-xs placeholder-[#5B6B82] outline-none transition resize-none"
               />
             </div>
 
@@ -576,12 +576,12 @@ export default function ReminderDetailModal({
                 onChange={(e) => setNotes(e.target.value)}
                 rows={2}
                 placeholder="Additional notes, links, or follow-up points..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-xs placeholder-[#5B6B82] outline-none transition resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#141C2B] border border-[#223147] focus:border-[#CCFF00] focus:ring-1 focus:ring-[#CCFF00] text-[#F7F7F2] text-base lg:text-xs placeholder-[#5B6B82] outline-none transition resize-none"
               />
             </div>
 
             {/* Form Action Buttons */}
-            <div className="pt-3 border-t border-[#1A2538] flex items-center justify-end gap-2.5">
+            <div className="pt-3 border-t border-[#1A2538] flex flex-wrap items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -589,14 +589,14 @@ export default function ReminderDetailModal({
                   setError('');
                 }}
                 disabled={isSaving}
-                className="px-4 py-2 rounded-xl bg-[#141E30] hover:bg-[#1B273E] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
+                className="min-h-[44px] lg:min-h-0 px-4 py-2 rounded-xl bg-[#141E30] hover:bg-[#1B273E] text-xs font-medium text-[#9AA6BC] hover:text-[#F7F7F2] transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSaving}
-                className="px-5 py-2 rounded-xl bg-[#CCFF00] hover:bg-[#b8e600] text-[#0B0F17] font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
+                className="min-h-[44px] lg:min-h-0 px-5 py-2 rounded-xl bg-[#CCFF00] hover:bg-[#b8e600] text-[#0B0F17] font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-[#CCFF00]/20"
               >
                 {isSaving ? (
                   <>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
 import VoiceCenterpiece from './components/VoiceCenterpiece';
@@ -18,6 +18,7 @@ import {
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState('overview');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [dashboardData, setDashboardData] = useState({
     expenses: [],
     tasks: [],
@@ -102,6 +103,8 @@ export default function App() {
         backendStatus={backendStatus}
         counts={counts}
         onDataReset={() => loadData(false)}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Content Area */}
@@ -110,21 +113,22 @@ export default function App() {
           onRefresh={() => loadData(false)}
           isRefreshing={isRefreshing}
           backendStatus={backendStatus}
+          onOpenMenu={() => setIsSidebarOpen(true)}
         />
 
-        <main className="flex-1 p-6 sm:p-8 max-w-7xl w-full mx-auto space-y-8">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-5 lg:space-y-8">
           {/* Connection Error Banner if backend is disconnected */}
           {!backendStatus.connected && backendStatus.checked && (
-            <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-600/30 flex items-center justify-between text-amber-200 text-xs">
-              <div className="flex items-center gap-3">
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>
-                  Backend connection offline. Run <code className="bg-[#182030] px-1.5 py-0.5 rounded font-mono text-[#CCFF00]">npm run dev:server</code> to activate the Node.js Express API.
+            <div className="p-3.5 lg:p-4 rounded-xl bg-amber-950/40 border border-amber-600/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-amber-200 text-xs">
+              <div className="flex items-start sm:items-center gap-3 min-w-0">
+                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
+                <span className="min-w-0 break-words">
+                  Backend connection offline. Run <code className="bg-[#182030] px-1.5 py-0.5 rounded font-mono text-[#CCFF00] break-all sm:break-normal">npm run dev:server</code> to activate the Node.js Express API.
                 </span>
               </div>
               <button
                 onClick={() => loadData(false)}
-                className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 rounded text-amber-300 font-semibold"
+                className="px-3.5 py-2 lg:px-2.5 lg:py-1 min-h-[44px] lg:min-h-0 bg-amber-500/20 hover:bg-amber-500/30 rounded text-amber-300 font-semibold shrink-0 self-end sm:self-auto"
               >
                 Retry
               </button>
@@ -138,48 +142,48 @@ export default function App() {
 
           {/* Tab Content Display */}
           {currentTab === 'overview' && (
-            <div className="space-y-8">
+            <div className="space-y-5 lg:space-y-8">
               {/* Top Stats Banner */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between">
-                  <div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-4">
+                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="text-xs text-[#9AA6BC]">Total Expenses</p>
-                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5">
+                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5 truncate">
                       ₹{dashboardData.summary?.totalExpenses?.toLocaleString('en-IN') || 0}
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-1 rounded border border-[#CCFF00]/20">
+                  <span className="text-[10px] font-mono text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-1 rounded border border-[#CCFF00]/20 shrink-0">
                     {dashboardData.expenses?.length || 0} items
                   </span>
                 </div>
 
-                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between">
-                  <div>
+                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="text-xs text-[#9AA6BC]">Active Tasks</p>
-                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5">
+                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5 truncate">
                       {counts.pendingTasks} Pending
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-1 rounded border border-[#8B5CF6]/20">
+                  <span className="text-[10px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-1 rounded border border-[#8B5CF6]/20 shrink-0">
                     {dashboardData.tasks?.length || 0} total
                   </span>
                 </div>
 
-                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between">
-                  <div>
+                <div className="bg-[#101726] border border-[#1E2A3E] p-4 rounded-xl flex items-center justify-between gap-2">
+                  <div className="min-w-0">
                     <p className="text-xs text-[#9AA6BC]">Upcoming Reminders</p>
-                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5">
+                    <p className="text-xl font-bold font-mono text-[#F7F7F2] mt-0.5 truncate">
                       {counts.upcomingReminders} Scheduled
                     </p>
                   </div>
-                  <span className="text-[10px] font-mono text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-1 rounded border border-[#CCFF00]/20">
+                  <span className="text-[10px] font-mono text-[#CCFF00] bg-[#CCFF00]/10 px-2 py-1 rounded border border-[#CCFF00]/20 shrink-0">
                     Synced
                   </span>
                 </div>
               </div>
 
               {/* Core Cards Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
                 <ExpenseCard
                   expenses={dashboardData.expenses}
                   summary={dashboardData.summary}
@@ -207,7 +211,7 @@ export default function App() {
           )}
 
           {currentTab === 'expenses' && (
-            <div className="space-y-6">
+            <div className="space-y-4 lg:space-y-6">
               <ExpenseCard
                 expenses={dashboardData.expenses}
                 summary={dashboardData.summary}
@@ -219,7 +223,7 @@ export default function App() {
           )}
 
           {currentTab === 'tasks' && (
-            <div className="space-y-6">
+            <div className="space-y-4 lg:space-y-6">
               <TasksCard
                 tasks={dashboardData.tasks}
                 onToggleTask={handleToggleTask}
@@ -231,7 +235,7 @@ export default function App() {
           )}
 
           {currentTab === 'reminders' && (
-            <div className="space-y-6">
+            <div className="space-y-4 lg:space-y-6">
               <RemindersCard
                 reminders={dashboardData.reminders}
                 onReminderUpdated={() => loadData(true)}

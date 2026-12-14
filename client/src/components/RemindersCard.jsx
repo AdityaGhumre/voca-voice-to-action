@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Bell, CalendarClock, Clock, CheckCircle, ChevronRight, Check } from 'lucide-react';
 import ReminderDetailModal from './ReminderDetailModal';
 
@@ -27,20 +27,20 @@ export default function RemindersCard({
 
   return (
     <>
-      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+      <div className="bg-[#101726] border border-[#1E2A3E] rounded-2xl p-4 lg:p-6 flex flex-col justify-between shadow-lg">
         <div>
           {/* Card Header */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#A78BFA]">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 flex items-center justify-center text-[#A78BFA] shrink-0">
                 <Bell className="w-4 h-4" />
               </div>
-              <div>
-                <h2 className="text-base font-bold text-[#F7F7F2]">Reminders</h2>
-                <p className="text-xs text-[#9AA6BC]">Time-based triggers</p>
+              <div className="min-w-0">
+                <h2 className="text-base font-bold text-[#F7F7F2] truncate">Reminders</h2>
+                <p className="text-xs text-[#9AA6BC] truncate">Time-based triggers</p>
               </div>
             </div>
-            <span className="text-[11px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-0.5 rounded border border-[#8B5CF6]/20 font-semibold">
+            <span className="text-[11px] font-mono text-[#A78BFA] bg-[#8B5CF6]/10 px-2 py-0.5 rounded border border-[#8B5CF6]/20 font-semibold shrink-0">
               {upcomingCount} active
             </span>
           </div>
@@ -62,7 +62,7 @@ export default function RemindersCard({
                   <div
                     key={rem.id}
                     onClick={() => handleOpenDetails(rem)}
-                    className={`group flex items-start justify-between gap-3 p-3.5 rounded-xl border transition cursor-pointer select-none ${
+                    className={`group min-h-[44px] flex items-start justify-between gap-3 p-3 lg:p-3.5 rounded-xl border transition cursor-pointer select-none ${
                       isCompleted
                         ? 'bg-[#111927]/40 border-[#192233] opacity-65 hover:opacity-90'
                         : 'bg-[#141D2D]/60 hover:bg-[#162235] hover:border-[#8B5CF6]/35 border-[#1C283C]'
@@ -112,7 +112,7 @@ export default function RemindersCard({
           </div>
         </div>
 
-        <div className="pt-4 mt-4 border-t border-[#1A2538] flex items-center justify-between text-[11px] text-[#5B6B82]">
+        <div className="pt-4 mt-4 border-t border-[#1A2538] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5B6B82]">
           <span>Click reminder for details & edits</span>
           <span className="text-[#A78BFA] font-mono">{upcomingCount} Upcoming</span>
         </div>
